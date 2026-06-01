@@ -1,6 +1,8 @@
 # compiled output
 /dist
 /node_modules
+backend/data/*.sqlite
+backend/data/*.sqlite-*
 
 # Logs
 logs

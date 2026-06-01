@@ -2,10 +2,62 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type AuthPayload {
+  accessToken: String!
+  user: User!
+}
+
+type BlogPost {
+  author: User!
+  content: String!
+  createdAt: DateTime!
+  id: ID!
+}
+
+input CreateBlogPostInput {
+  content: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
 type HelloWorldModel {
   value: String!
 }
 
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createBlogPost(input: CreateBlogPostInput!): BlogPost!
+  login(input: LoginInput!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+}
+
 type Query {
+  blogPosts: [BlogPost!]!
+  me: User!
   sayHello: HelloWorldModel!
+}
+
+input RegisterInput {
+  email: String!
+  name: String!
+  password: String!
+}
+
+type Subscription {
+  blogPublished: BlogPost!
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  name: String!
+  updatedAt: DateTime!
 }
